@@ -15,7 +15,7 @@ function shortVerdict(roast) {
 
 test('every catalogue title gets a short solo roast', () => {
   for (const { id } of catalogue) shortVerdict(makeRoast([id]));
-  assert.match(makeRoast([id('Inception')]).punchline, /team meeting/);
+  assert.match(makeRoast([id('Inception')]).punchline, /spinning top/);
   assert.match(makeRoast([id('Interstellar')]).punchline, /Hans Zimmer/);
 });
 
@@ -31,7 +31,7 @@ test('all picks can influence the pattern, including later titles', () => {
   const pair = [id('Inception'), id('Interstellar')];
   assert.match(makeRoast(pair).punchline, /Christopher Nolan/);
   const romances = ['Queen of Tears', 'Crash Landing on You', 'Jab We Met'].map(id);
-  assert.equal(makeRoast([...pair, ...romances]).headline, 'Professional third wheel.');
+  assert.equal(makeRoast([...pair, ...romances]).headline, 'Delusion, party of one.');
   shortVerdict(makeRoast([id('The Dark Knight'), id('Jab We Met')]));
 });
 
@@ -39,4 +39,13 @@ test('empty, oversized, unknown, sparse and duplicate submissions are rejected',
   for (const invalid of [null, [], [...ids, id('Friends')], Array(2), ['gone'], [ids[0], ids[0]]]) {
     assert.equal(makeRoast(invalid), null);
   }
+});
+
+test('an exact double bill gets its own punchline in either order', () => {
+  const pair = [id('Death Note'), id('Breaking Bad')];
+  const roast = makeRoast(pair);
+  shortVerdict(roast);
+  assert.match(roast.punchline, /mechanical keyboard/);
+  assert.deepEqual(makeRoast([...pair].reverse()), roast);
+  assert.notDeepEqual(makeRoast([...pair, id('Friends')]), roast);
 });
