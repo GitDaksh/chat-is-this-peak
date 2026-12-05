@@ -40,7 +40,12 @@
               <span class="sr-only">Search films and shows</span>
               <input id="search" type="search" autocomplete="off" placeholder="Search films and shows">
             </label>
-            <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+            <div class="browse-tools">
+              <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+              <label class="format-filter"><span class="sr-only">Filter by format</span>
+                <select id="format"><option value="">Films &amp; shows</option><option value="film">Films only</option><option value="show">Shows only</option></select>
+              </label>
+            </div>
             <p class="match-count" id="match-count" role="status"></p>
             <div id="results" class="results"></div>
             <div id="empty" class="empty" hidden><h3>No titles found.</h3><p>Try another spelling or browse the whole catalogue.</p><button type="button" class="text-action" id="clear-search">Clear search and filters</button></div>
@@ -87,6 +92,7 @@
             <button id="edit-lineup" type="button" class="room-link">Edit my five</button>
           </footer>
         </article>
+        <footer class="library-footer"><a href="/five/credits.html">Catalogue &amp; artwork credits</a></footer>
         <div class="mobile-controls" id="mobile-controls" hidden>
           <button type="button" id="open-pass" aria-haspopup="dialog"></button>
           <button type="button" class="primary" id="mobile-next"></button>
@@ -101,7 +107,7 @@
     <div class="sr-only" id="feedback" role="status" aria-atomic="true"></div>
     <template id="film-card">
       <button type="button" class="film-card">
-        <span class="cover" aria-hidden="true"><span class="tape"><i></i></span><span class="pick-mark"></span></span>
+        <span class="cover" aria-hidden="true"><img alt="" width="360" height="360" loading="lazy" decoding="async"><span class="sleeve-title"></span><span class="pick-mark"></span></span>
         <span class="film-info"><span class="category"></span><strong></strong><span class="year"></span></span>
       </button>
     </template>

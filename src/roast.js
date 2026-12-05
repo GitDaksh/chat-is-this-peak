@@ -1,5 +1,5 @@
 import { byId } from './catalogue.js';
-import { criticNotes } from './critic-notes.js';
+import { notesFor } from './library-notes.js';
 
 // The order breaks ties in favour of more specific connections, such as time travel.
 const readings = [
@@ -30,8 +30,8 @@ const contrasts = [
 const wild = ['Double-feature menace.', 'You put these on the same bill, looked a friend in the eye and said “trust me.” I’d like to hear from the friend.', 'I’d pay for a recording of the conversation that got these two on the same bill.'];
 
 function readPair(first, second) {
-  const a = criticNotes[first.id].themes;
-  const b = criticNotes[second.id].themes;
+  const a = notesFor(first).themes;
+  const b = notesFor(second).themes;
   const shared = readings.findIndex(([theme]) => a.includes(theme) && b.includes(theme));
   if (shared >= 0) {
     const [, headline, lead, follow] = readings[shared];
@@ -60,13 +60,16 @@ export function makeRoast(slots) {
   const strength = pairs => pairs[0].score + pairs[1].score;
   const strongest = partitions.sort((left, right) => strength(right) - strength(left))[0];
   const [lead, follow] = strongest.sort((left, right) => right.score - left.score);
-  const [first, second] = lead.films.map(film => criticNotes[film.id].cue);
-  const [third, fourth] = follow.films.map(film => criticNotes[film.id].cue);
+  const cues = ([left, right]) => [
+    notesFor(left).cue, notesFor(right, left.genre === right.genre).cue,
+  ];
+  const [first, second] = cues(lead.films);
+  const [third, fourth] = cues(follow.films);
   const comfort = byId.get(slots[4]);
   return {
     headline: lead.headline,
     lead: { titles: lead.films.map(film => film.title), text: sentence(first) + ' ' + sentence(second) + ' ' + lead.lead },
     doubleBill: { titles: follow.films.map(film => film.title), text: sentence(third + ', followed by ' + fourth) + ' ' + follow.follow },
-    comfort: { title: comfort.title, text: criticNotes[comfort.id].closer },
+    comfort: { title: comfort.title, text: notesFor(comfort).closer },
   };
 }
