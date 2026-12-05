@@ -1,14 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { byId, catalogue, categories, findTitles } from '../src/catalogue.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { byId, catalogue, categories, findTitles, normalise } from '../src/catalogue.js';
 import { canPlace, newLineup, restoreLineup } from '../src/lineup.js';
 
 const ids = catalogue.slice(0, 5).map(film => film.id);
 
-test('all 120 catalogue entries have distinct IDs and every category has 30 titles', () => {
-  assert.equal(catalogue.length, 120);
-  assert.equal(byId.size, 120);
-  for (const category of categories) assert.equal(findTitles('', category).length, 30);
+test('at least a thousand distinct films, with shows counted separately', () => {
+  assert.equal(byId.size, catalogue.length);
+  assert.equal(new Set(catalogue.map(f => f.wikidata || f.id)).size, catalogue.length);
+  assert.equal(new Set(catalogue.map(f => normalise(f.title) + '-' + f.year)).size, catalogue.length);
+  assert.ok(findTitles('', '', 'film').length >= 1000);
+  assert.equal(findTitles('', '', 'show').length + findTitles('', '', 'film').length, catalogue.length);
+  for (const category of categories) assert.ok(findTitles('', category).length > 30);
+  assert.equal(byId.get('spirited-away-2001').kind, 'film');
+  assert.equal(byId.get('friends-1994').kind, 'show');
+});
+
+test('every visible cover resolves to a local image and sourced covers have a credit', () => {
+  const credits = readFileSync(new URL('../five/credits.html', import.meta.url), 'utf8');
+  for (const f of catalogue) {
+    const image = f.art || (f.cover ? 'library/' + (f.wikidata || f.id) : 'sleeves/' + f.sleeve);
+    assert.ok(existsSync(new URL('../public/art/' + image + '.webp', import.meta.url)), f.title);
+    assert.ok(existsSync(new URL('../public/art/sleeves/' + f.sleeve + '.webp', import.meta.url)), f.title);
+    if (f.cover) assert.ok(credits.includes('id="credit-' + (f.wikidata || f.id) + '"'), f.title);
+  }
+});
+
+test('original scripts, directors, remakes and format filters work in the expanded library', () => {
+  assert.equal(findTitles('君の名は', 'Anime')[0].title, 'Your Name');
+  assert.equal(findTitles('वीर ज़ारा', 'Bollywood')[0].title, 'Veer-Zaara');
+  assert.equal(findTitles('오징어 게임', 'K-drama', 'show')[0].title, 'Squid Game');
+  assert.equal(findTitles('Casablanca 1942')[0].title, 'Casablanca');
+  assert.ok(findTitles('Satoshi Kon', 'Anime').some(f => f.title === 'Perfect Blue'));
+  assert.deepEqual(findTitles('the lion king', 'Hollywood', 'film').filter(f => f.title === 'The Lion King').map(f => f.year).sort(), [1994, 2019]);
+  assert.deepEqual(findTitles('Squid Game', 'K-drama', 'film'), []);
 });
 
 test('punctuation, English aliases and category filters work together', () => {

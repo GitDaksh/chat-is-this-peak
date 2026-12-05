@@ -5,7 +5,7 @@ import { makeRoast } from './roast.js';
 const $ = id => document.getElementById(id);
 const storageKey = 'peak.screening-pass.v1';
 const small = matchMedia('(max-width: 850px)');
-const pageSize = 8;
+const pageSize = 24;
 let state = newLineup();
 let activeCategory = '';
 let shown = pageSize;
@@ -31,6 +31,7 @@ const announce = text => { $('feedback').textContent = text; };
 function resetSearch() {
   $('search').value = '';
   activeCategory = '';
+  $('format').value = '';
   shown = pageSize;
 }
 function focusStage() {
@@ -116,14 +117,19 @@ function renderStage() {
     'Pick four films or shows you’d happily defend.';
 }
 
-function renderResults(restoreFocusId) {
+function renderResults(restoreFocusId, appendFrom = 0) {
   for (const chip of $('filters').children) chip.setAttribute('aria-pressed', String(chip.dataset.category === activeCategory));
-  const matches = findTitles($('search').value, activeCategory);
-  $('match-count').textContent = matches.length + (matches.length === 1 ? ' title' : ' titles');
+  const matches = findTitles($('search').value, activeCategory, $('format').value);
+  const films = matches.filter(film => film.kind === 'film').length;
+  const shows = matches.length - films;
+  $('match-count').textContent = [
+    films && (films.toLocaleString('en') + (films === 1 ? ' film' : ' films')),
+    shows && (shows.toLocaleString('en') + (shows === 1 ? ' show' : ' shows')),
+  ].filter(Boolean).join(' · ') || '0 titles';
   $('empty').hidden = matches.length !== 0;
   $('more').hidden = matches.length <= shown;
   const fragment = document.createDocumentFragment();
-  for (const film of matches.slice(0, shown)) {
+  for (const film of matches.slice(appendFrom, shown)) {
     const card = $('film-card').content.firstElementChild.cloneNode(true);
     const slot = state.slots.indexOf(film.id);
     const selected = slot >= 0;
@@ -136,19 +142,25 @@ function renderResults(restoreFocusId) {
     card.disabled = !available;
     card.querySelector('.category').textContent = film.category;
     card.querySelector('strong').textContent = film.title;
-    card.querySelector('.year').textContent = film.year;
+    card.querySelector('.year').textContent = film.year + (film.kind === 'show' ? ' · Show' : ' · Film');
     card.querySelector('.pick-mark').textContent = selected ? '✓' : '+';
-    if (film.art) {
-      const image = document.createElement('img');
-      image.src = '/art/' + film.art + '.webp';
-      image.alt = '';
-      image.width = image.height = 384;
-      image.loading = 'lazy';
-      card.querySelector('.tape').replaceWith(image);
-    }
+    const cover = card.querySelector('.cover');
+    const image = cover.querySelector('img');
+    const sleeve = '/art/sleeves/' + film.sleeve + '.webp';
+    const useSleeve = () => {
+      cover.dataset.cover = 'sleeve';
+      cover.querySelector('.sleeve-title').textContent = film.title;
+      image.src = sleeve;
+    };
+    if (film.art || film.cover) {
+      cover.dataset.cover = film.art ? 'illustration' : film.cover;
+      image.addEventListener('error', useSleeve, { once: true });
+      image.src = film.art ? '/art/' + film.art + '.webp' : '/art/library/' + (film.wikidata || film.id) + '.webp';
+    } else useSleeve();
     fragment.append(card);
   }
-  $('results').replaceChildren(fragment);
+  if (appendFrom) $('results').append(fragment);
+  else $('results').replaceChildren(fragment);
   if (restoreFocusId) $('results').querySelector('[data-id="' + restoreFocusId + '"]')?.focus({ preventScroll: true });
 }
 
@@ -253,12 +265,13 @@ $('results').addEventListener('click', event => {
   const card = event.target.closest('.film-card');
   if (card && !card.disabled) choose(card.dataset.id);
 });
+$('format').addEventListener('change', () => { shown = pageSize; renderResults(); });
 $('search').addEventListener('input', () => { shown = pageSize; renderResults(); });
 $('clear-search').addEventListener('click', () => { resetSearch(); renderResults(); $('search').focus(); });
 $('more').addEventListener('click', () => {
   const firstNew = shown;
   shown += pageSize;
-  renderResults();
+  renderResults(null, firstNew);
   const newButtons = [...$('results').children].slice(firstNew);
   const focusTarget = newButtons.find(card => !card.disabled) ?? $('search');
   focusTarget.focus();
