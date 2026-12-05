@@ -1,5 +1,6 @@
 import { byId, categories, findTitles } from './catalogue.js';
 import { canPlace, comfortSlot, newLineup, restoreLineup } from './lineup.js';
+import { makeRoast } from './roast.js';
 
 const $ = id => document.getElementById(id);
 const storageKey = 'peak.screening-pass.v1';
@@ -23,6 +24,7 @@ function persist() {
 const filled = () => state.slots.filter(Boolean).length;
 const fullFour = () => state.slots.slice(0, comfortSlot).every(Boolean);
 const isReview = () => state.stage === 'review' && swap === null;
+const isVerdict = () => state.stage === 'verdict';
 const rewatching = () => swap === comfortSlot || (swap === null && state.stage === 'rewatch');
 const announce = text => { $('feedback').textContent = text; };
 
@@ -32,12 +34,12 @@ function resetSearch() {
   shown = pageSize;
 }
 function focusStage() {
-  const heading = isReview() ? $('pass-title') : $('stage-title');
+  const heading = isVerdict() ? $('award-title') : isReview() ? $('pass-title') : $('stage-title');
   heading.focus({ preventScroll: true });
   heading.scrollIntoView({ block: 'start' });
 }
 function placePass() {
-  const inDrawer = small.matches && !isReview();
+  const inDrawer = small.matches && !isReview() && !isVerdict();
   if (!inDrawer && $('pass-dialog').open) $('pass-dialog').close();
   const dock = inDrawer ? $('drawer-dock') : $('pass-dock');
   if ($('pass').parentElement !== dock) dock.append($('pass'));
@@ -208,10 +210,28 @@ function renderPass() {
     btn.disabled = !enabled;
     btn.hidden = isReview() || swap !== null;
   }
+  $('get-roast').hidden = !isReview();
   $('open-pass').textContent = 'Your picks · ' + count + '/5';
 }
 function render(restoreFocusId) {
   placePass();
+  const showRoast = isVerdict();
+  $('workspace').hidden = showRoast;
+  document.querySelector('.rental').hidden = showRoast;
+  $('critic-sheet').hidden = !showRoast;
+  document.querySelector('.skip-link').href = showRoast ? '#award-title' : '#workspace';
+  document.querySelector('.skip-link').textContent = showRoast ? 'Skip to the verdict' : 'Skip to the picker';
+  if (showRoast) {
+    const roast = makeRoast(state.slots);
+    $('award-title').textContent = roast.headline;
+    $('lead-titles').textContent = roast.lead.titles.join(' × ');
+    $('lead-reading').textContent = roast.lead.text;
+    $('bill-titles').textContent = roast.doubleBill.titles.join(' × ');
+    $('bill-reading').textContent = roast.doubleBill.text;
+    $('comfort-title').textContent = roast.comfort.title;
+    $('comfort-reading').textContent = roast.comfort.text;
+    return;
+  }
   renderStage();
   renderPass();
   if (!isReview()) renderResults(restoreFocusId);
@@ -247,5 +267,13 @@ $('next').addEventListener('click', advance);
 $('mobile-next').addEventListener('click', advance);
 $('cancel-edit').addEventListener('click', () => { swap = null; resetSearch(); render(); focusStage(); });
 $('open-pass').addEventListener('click', () => $('pass-dialog').showModal());
+function openStage(stage) {
+  state.stage = stage;
+  persist();
+  render();
+  focusStage();
+}
+$('get-roast').addEventListener('click', () => openStage('verdict'));
+$('edit-lineup').addEventListener('click', () => openStage('review'));
 small.addEventListener('change', placePass);
 render();

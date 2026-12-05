@@ -111,3 +111,41 @@
   .film-info { padding: 9px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .film-card:not(:disabled):hover { transform: none; } }
+
+/* The verdict reads like a signed review spread from the video club. */
+.critic-sheet { width: min(100%, 1080px); margin: 8px auto 0; overflow: hidden; color: var(--ink); background: #fffbee; border: 1px solid #bcc6ae; border-radius: 20px; box-shadow: 0 8px 28px #31452d0b; }
+.sheet-top, .sheet-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.sheet-top { padding: 14px clamp(20px, 4vw, 54px); background: #e5ebcf; border-bottom: 1px solid #c1cbb0; }
+.sheet-top .section-kicker { color: #395741; }
+.sheet-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(215px, .46fr); }
+.sheet-lead { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 3.6vw, 52px); }
+.sheet-lead h1 { margin: 0 0 clamp(17px, 2.2vw, 30px); max-width: 16ch; font: italic 400 clamp(3.3rem, 6vw, 5.75rem)/.98 var(--serif); letter-spacing: -.045em; text-wrap: balance; scroll-margin-top: 20px; }
+.sheet-lead h1:focus { outline: 0; }
+.pair-titles { color: #8e3926; font-size: 1.03rem; font-weight: 750; line-height: 1.34; letter-spacing: -.015em; }
+.review-copy { color: #334c3d; line-height: 1.58; font-size: clamp(1rem, 1.3vw, 1.125rem); margin-top: 9px; max-width: 60ch; }
+.desk-portrait { position: relative; display: block; align-self: stretch; min-height: 290px; overflow: hidden; background: #224636; }
+.desk-portrait img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 34%; }
+.sheet-notes { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); border-block: 1px solid #c2cab5; }
+.sheet-notes section { padding: clamp(18px, 3.1vw, 40px) clamp(20px, 3.6vw, 52px); }
+.comfort-note { background: #edf0d8; border-left: 1px dashed #a8b69a; }
+.note-titles { font: 400 clamp(1.8rem, 2.7vw, 2.6rem)/1.1 var(--serif); letter-spacing: -.02em; margin-top: 8px; text-wrap: pretty; }
+.sheet-footer { padding: 17px clamp(20px, 3.6vw, 52px); }
+.critic-signature .signed-name { font-size: 2rem; }
+.sheet-footer .room-link { background: #fffbee; }
+.sheet-footer .room-link:hover { background: #ebeedb; }
+@media (prefers-reduced-motion: no-preference) {
+  .critic-sheet:not([hidden]) { animation: reveal-review .32s ease-out both; }
+  @keyframes reveal-review { from { opacity: .15; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 640px) {
+  .critic-sheet { margin-top: 2px; border-radius: 14px; }
+  .sheet-feature { display: flex; flex-direction: column; }
+  .sheet-lead { padding: 23px 18px 21px; }
+  .sheet-lead h1 { font-size: clamp(3.1rem, 12.5vw, 4.1rem); }
+  .desk-portrait { min-height: 0; height: clamp(112px, 33vw, 188px); }
+  .desk-portrait img { object-position: center 46%; }
+  .sheet-notes { display: block; }
+  .sheet-notes section { padding: 20px 18px; }
+  .comfort-note { border-left: 0; border-top: 1px dashed #a8b69a; }
+  .sheet-top, .sheet-footer { padding-inline: 18px; }
+}
