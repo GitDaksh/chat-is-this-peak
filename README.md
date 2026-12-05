@@ -1,6 +1,6 @@
 # chat, is this peak?
 
-Pick a favourite film or show and get a short, spoiler-free roast from Miso, the resident cat critic. The first release includes four illustrated picks. The verdicts are written in advance and the entire interaction runs in the browser.
+Pick a favourite film or show and get a short, spoiler-free roast from Miso, the resident cat critic. Visit `/five/` to search 120 titles, choose four favourites and one distinct comfort rewatch, and edit the screening pass. The pass is saved in this browser when local storage is available. The home page retains the four illustrated sample roasts. The verdicts are written in advance and the entire interaction runs in the browser.
 
 ## Local development
 
