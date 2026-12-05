@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6eb">
+    <meta name="description" content="Build your screening pass with four favourites and the one film or show you always rewatch.">
+    <title>Pick your five — chat, is this peak?</title>
+    <link rel="icon" href="/favicon.png">
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="stylesheet" href="/src/five.css">
+    <script type="module" src="/src/five.js"></script>
+  </head>
+  <body class="five-page">
+    <a class="skip-link" href="#workspace">Skip to the picker</a>
+    <div class="page">
+      <header class="masthead">
+        <a class="brand" href="/" aria-label="Chat, is this peak? Home">
+          <span class="brand-symbol" aria-hidden="true"><i></i><i></i></span><span>peak<span class="brand-q">?</span></span>
+        </a>
+        <a class="room-link" href="/#lineup">Meet the critic</a>
+      </header>
+      <main>
+        <section class="rental" aria-labelledby="page-title">
+          <picture><source media="(max-width: 600px)" srcset="/art/five-mobile.webp">
+            <img src="/art/five-hero.webp" width="1920" height="616" alt="Miso leans over a stack of VHS tapes at the rental counter." fetchpriority="high">
+          </picture>
+          <div class="rental-copy"><p class="hero-label"><span aria-hidden="true">✦</span> Miso’s video club</p>
+            <h1 id="page-title">Pick your <em>five.</em></h1>
+            <p>Four favourites you stand by. One comfort watch you keep coming back to.</p>
+          </div>
+        </section>
+        <div id="workspace" tabindex="-1">
+          <section id="catalogue" aria-labelledby="stage-title">
+            <div class="step-label section-kicker" id="step-label"></div>
+            <h2 id="stage-title" tabindex="-1"></h2>
+            <p class="stage-hint" id="stage-hint"></p>
+            <button type="button" class="text-action" id="cancel-edit" hidden>Cancel swap</button>
+            <label class="search-box"><span class="magnifier" aria-hidden="true"></span>
+              <span class="sr-only">Search films and shows</span>
+              <input id="search" type="search" autocomplete="off" placeholder="Search films and shows">
+            </label>
+            <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+            <p class="match-count" id="match-count" role="status"></p>
+            <div id="results" class="results"></div>
+            <div id="empty" class="empty" hidden><h3>No titles found.</h3><p>Try another spelling or browse the whole catalogue.</p><button type="button" class="text-action" id="clear-search">Clear search and filters</button></div>
+            <button type="button" class="more" id="more">Show more titles</button>
+          </section>
+          <div id="pass-dock">
+            <aside id="pass" class="pass" aria-labelledby="pass-title">
+              <div class="pass-header"><span class="section-kicker">Miso’s video club</span><span class="spectacles" aria-hidden="true"></span></div>
+              <h2 id="pass-title" tabindex="-1">Your screening <em>pass.</em></h2>
+              <p id="pass-count"></p>
+              <ol id="slots" class="slots"></ol>
+              <p id="pass-message" class="pass-message"></p>
+              <button class="primary" type="button" id="next"></button>
+            </aside>
+          </div>
+        </div>
+        <div class="mobile-controls" id="mobile-controls" hidden>
+          <button type="button" id="open-pass" aria-haspopup="dialog"></button>
+          <button type="button" class="primary" id="mobile-next"></button>
+        </div>
+        <noscript><p>Turn on JavaScript to build your screening pass.</p></noscript>
+      </main>
+    </div>
+    <dialog id="pass-dialog" aria-label="Your picks">
+      <form method="dialog"><button class="close-help" aria-label="Close your picks">×</button></form>
+      <div id="drawer-dock"></div>
+    </dialog>
+    <div class="sr-only" id="feedback" role="status" aria-atomic="true"></div>
+    <template id="film-card">
+      <button type="button" class="film-card">
+        <span class="cover" aria-hidden="true"><span class="tape"><i></i></span><span class="pick-mark"></span></span>
+        <span class="film-info"><span class="category"></span><strong></strong><span class="year"></span></span>
+      </button>
+    </template>
+  </body>
+</html>

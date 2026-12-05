@@ -181,3 +181,7 @@ dialog .dialog-play { margin-top: 10px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .pick:hover, .pick:hover .poster img, .play:hover, .dialog-play:hover { transform: none; }
 }
+
+.hero-actions { display: flex; gap: 8px 18px; align-items: baseline; flex-wrap: wrap; }
+.sample-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 650; text-underline-offset: 4px; }
+.help-five { margin-left: 12px; line-height: 2.75; font-weight: 650; }
