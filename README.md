@@ -1,6 +1,8 @@
 # chat, is this peak?
 
-Start with **Roast my taste** on the home page. Choose one to five titles, search for your films or shows, then submit the lineup for a short verdict from Miso. On the result, **Edit picks** reopens the pass and **New roast** starts a fresh one. The picker keeps its existing `/five/` address. It saves selections in this browser and can read passes from the original five-title game.
+Start with **Roast my taste** on the home page. Choose one to five titles, search for your films or shows, then submit the lineup for a short verdict from Miso. On the result, **Edit picks** reopens the pass and **New roast** starts a fresh one. **Share my roast** exports a 1080 × 1920 PNG cinema ticket with the verdict, selected titles and years, and the public site address. Browsers that support sharing image files open the device share sheet. Other browsers download the PNG. The image is drawn in the browser using the site’s local artwork and fonts.
+
+The picker keeps its existing `/five/` address. It saves selections in this browser and can read passes from the original five-title game.
 
 ## Local development
 

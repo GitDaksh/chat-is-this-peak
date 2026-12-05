@@ -1,8 +1,10 @@
 import { byId, categories, findTitles } from './catalogue.js';
 import { newLineup, readyToRoast, restoreLineup, togglePick } from './lineup.js';
 import { makeRoast } from './roast.js';
+import { setupRoastSharing } from './share-roast.js';
 
 const $ = id => document.getElementById(id);
+const { clearShareCard, prepareShareCard } = setupRoastSharing($('share-roast'), $('share-status'));
 const storageKey = 'peak.screening-pass.v2';
 const small = matchMedia('(max-width: 850px)');
 const pageSize = 24;
@@ -56,6 +58,7 @@ function showScreen(moveFocus) {
   $('workspace').hidden = screen !== 'pick';
   $('critic-sheet').hidden = screen !== 'verdict';
   $('feedback').textContent = '';
+  clearShareCard();
   placePass();
 
   let heading = $('count-title');
@@ -73,6 +76,7 @@ function showScreen(moveFocus) {
     $('lead-reading').textContent = roast.punchline;
     $('verdict-picks').open = false;
     const films = state.picks.map(id => byId.get(id));
+    prepareShareCard(roast, films);
     $('verdict-label').textContent = films.length === 1 ? 'Miso on ' + films[0].title : 'Miso’s verdict';
     $('verdict-picks').hidden = films.length === 1;
     $('picks-label').textContent = 'Your ' + sizeWords[films.length] + ' picks';

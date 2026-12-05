@@ -135,6 +135,15 @@
 .desk-portrait { position: relative; display: block; align-self: stretch; min-height: 290px; overflow: hidden; background: #224636; }
 .desk-portrait img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 34%; }
 .sheet-footer { border-top: 1px dashed #a8b69a; padding: 17px clamp(20px, 3.6vw, 52px); }
+#share-status { color: var(--muted); font-size: .875rem; text-align: right; }
+#share-status:not(:empty) { padding: 0 clamp(18px, 3.6vw, 52px) 16px; }
+@media (max-width: 540px) {
+  .sheet-footer { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .sheet-footer .critic-signature { display: flex; align-items: baseline; gap: 8px; }
+  .sheet-footer .verdict-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  #share-roast { grid-column: 1 / -1; }
+  .sheet-footer .room-link { justify-content: center; }
+}
 .critic-signature .signed-name { font-size: 2rem; }
 .sheet-footer .room-link { background: #fffbee; }
 .sheet-footer .room-link:hover { background: #ebeedb; }
