@@ -14,8 +14,8 @@ export function restoreLineup(saved) {
     }
   });
   if (state.slots.slice(0, comfortSlot).every(Boolean)) {
-    if (saved.stage === 'review' && state.slots[comfortSlot]) state.stage = 'review';
-    else if (saved.stage === 'rewatch' || saved.stage === 'review') state.stage = 'rewatch';
+    if (['review', 'verdict'].includes(saved.stage) && state.slots[comfortSlot]) state.stage = saved.stage;
+    else if (['rewatch', 'review', 'verdict'].includes(saved.stage)) state.stage = 'rewatch';
   }
   return state;
 }

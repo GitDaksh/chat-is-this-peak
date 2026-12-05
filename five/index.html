@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f6eb">
-    <meta name="description" content="Build your screening pass with four favourites and the one film or show you always rewatch.">
+    <meta name="description" content="Give Miso four favourites and a comfort rewatch for a spoiler-free roast of your film taste.">
     <title>Pick your five — chat, is this peak?</title>
     <link rel="icon" href="/favicon.png">
     <link rel="stylesheet" href="/src/style.css">
@@ -54,9 +54,39 @@
               <ol id="slots" class="slots"></ol>
               <p id="pass-message" class="pass-message"></p>
               <button class="primary" type="button" id="next"></button>
+              <button class="primary" type="button" id="get-roast" hidden>Roast my five</button>
             </aside>
           </div>
         </div>
+        <article class="critic-sheet" id="critic-sheet" hidden aria-labelledby="award-title">
+          <header class="sheet-top"><span class="section-kicker">Miso’s verdict</span><span class="spectacles" aria-hidden="true"></span></header>
+          <div class="sheet-feature">
+            <div class="sheet-lead">
+              <h1 id="award-title" tabindex="-1"></h1>
+              <h2 class="pair-titles" id="lead-titles"></h2>
+              <p class="review-copy" id="lead-reading"></p>
+            </div>
+            <picture class="desk-portrait">
+              <source media="(max-width: 640px)" srcset="/art/critic-desk-wide.webp">
+              <img src="/art/critic-desk.webp" alt="Miso reviews the lineup with a red pencil in paw." width="640" height="640" loading="lazy">
+            </picture>
+          </div>
+          <div class="sheet-notes">
+            <section class="double-bill">
+              <p class="section-kicker">The double feature</p>
+              <h2 id="bill-titles" class="note-titles"></h2>
+              <p class="review-copy" id="bill-reading"></p>
+            </section>
+            <section class="comfort-note">
+              <p class="section-kicker">Your comfort rewatch</p>
+              <h2 id="comfort-title" class="note-titles"></h2>
+              <p class="review-copy" id="comfort-reading"></p>
+            </section>
+          </div>
+          <footer class="sheet-footer"><div class="critic-signature"><span class="signed-name">Miso</span><span class="role">Resident critic</span></div>
+            <button id="edit-lineup" type="button" class="room-link">Edit my five</button>
+          </footer>
+        </article>
         <div class="mobile-controls" id="mobile-controls" hidden>
           <button type="button" id="open-pass" aria-haspopup="dialog"></button>
           <button type="button" class="primary" id="mobile-next"></button>
