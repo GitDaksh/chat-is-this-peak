@@ -9,7 +9,8 @@ const ids = ['Interstellar', 'Inception', '3 Idiots', 'Spirited Away', 'Your Nam
   .map(title => catalogue.find(film => film.title === title).id);
 
 test('all titles can be the comfort rewatch and have distinct closing lines', () => {
-  assert.deepEqual(Object.keys(criticNotes).sort(), [...byId.keys()].sort());
+  assert.equal(Object.keys(criticNotes).length, 120);
+  assert.ok(Object.keys(criticNotes).every(id => byId.has(id)));
   const closers = new Set();
   for (const { id, title } of catalogue) {
     const others = catalogue.filter(film => film.id !== id).slice(0, 4);
@@ -53,5 +54,14 @@ test('all catalogue notes contain a cue and themes used by at least one other ti
     assert.ok(note.cue.length > 8);
     assert.equal(note.themes.length, 2);
     assert.ok(note.themes.every(theme => Object.values(criticNotes).some(other => other !== note && other.themes.includes(theme))));
+  }
+});
+
+test('every new title can appear in a double feature as well as the rewatch slot', () => {
+  for (const film of catalogue.filter(f => !criticNotes[f.id])) {
+    const roast = makeRoast([film.id, ...ids.slice(1)]);
+    const pair = [roast.lead, roast.doubleBill].find(p => p.titles.includes(film.title));
+    assert.ok(pair.text.includes(String(film.director || film.year)), film.title);
+    assert.doesNotMatch(pair.text, /undefined|null/);
   }
 });
