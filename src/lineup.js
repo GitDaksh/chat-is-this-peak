@@ -1,26 +1,22 @@
 import { byId } from './catalogue.js';
 
-export const comfortSlot = 4;
-export const newLineup = () => ({ slots: Array(5).fill(null), stage: 'favourites' });
+export const validSize = size => Number.isInteger(size) && size >= 1 && size <= 5;
+export const newLineup = () => ({ size: null, picks: [] });
+export const readyToRoast = state => validSize(state.size) && state.picks.length === state.size;
 
 export function restoreLineup(saved) {
-  const state = newLineup();
-  if (!Array.isArray(saved?.slots)) return state;
-  const seen = new Set();
-  saved.slots.slice(0, 5).forEach((id, index) => {
-    if (byId.has(id) && !seen.has(id)) {
-      state.slots[index] = id;
-      seen.add(id);
-    }
-  });
-  if (state.slots.slice(0, comfortSlot).every(Boolean)) {
-    if (['review', 'verdict'].includes(saved.stage) && state.slots[comfortSlot]) state.stage = saved.stage;
-    else if (['rewatch', 'review', 'verdict'].includes(saved.stage)) state.stage = 'rewatch';
-  }
-  return state;
+  // The original pass stored four favourites and a rewatch in five numbered slots.
+  const legacy = Array.isArray(saved?.slots);
+  const ids = legacy ? saved.slots : saved?.picks;
+  if (!Array.isArray(ids)) return newLineup();
+  const picks = [...new Set(ids.filter(id => byId.has(id)))].slice(0, 5);
+  const size = legacy ? 5 : saved.size;
+  return { size: validSize(size) ? size : null, picks };
 }
 
-export function canPlace(slots, id, index) {
-  return byId.has(id) && Number.isInteger(index) && index >= 0 && index < 5 &&
-    slots.every((other, slot) => slot === index || other !== id);
+export function togglePick(state, id) {
+  if (!validSize(state.size) || !byId.has(id)) return state;
+  if (state.picks.includes(id)) return { ...state, picks: state.picks.filter(pick => pick !== id) };
+  if (state.picks.length >= state.size) return state;
+  return { ...state, picks: [...state.picks, id] };
 }

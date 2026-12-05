@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f6eb">
-    <meta name="description" content="Give Miso four favourites and a comfort rewatch for a spoiler-free roast of your film taste.">
-    <title>Pick your five — chat, is this peak?</title>
+    <meta name="description" content="Choose one to five films or shows and let Miso roast your taste in two lines.">
+    <title>Roast my taste — chat, is this peak?</title>
     <link rel="icon" href="/favicon.png">
     <link rel="stylesheet" href="/src/style.css">
     <link rel="stylesheet" href="/src/five.css">
     <script type="module" src="/src/five.js"></script>
   </head>
   <body class="five-page">
-    <a class="skip-link" href="#workspace">Skip to the picker</a>
+    <a class="skip-link" href="#main">Skip to the roast</a>
     <div class="page">
       <header class="masthead">
         <a class="brand" href="/" aria-label="Chat, is this peak? Home">
@@ -20,22 +20,31 @@
         </a>
         <a class="room-link" href="/#lineup">Meet the critic</a>
       </header>
-      <main>
-        <section class="rental" aria-labelledby="page-title">
-          <picture><source media="(max-width: 600px)" srcset="/art/five-mobile.webp">
-            <img src="/art/five-hero.webp" width="1920" height="616" alt="Miso leans over a stack of VHS tapes at the rental counter." fetchpriority="high">
-          </picture>
-          <div class="rental-copy"><p class="hero-label"><span aria-hidden="true">✦</span> Miso’s video club</p>
-            <h1 id="page-title">Pick your <em>five.</em></h1>
-            <p>Four favourites you stand by. One comfort watch you keep coming back to.</p>
+      <main id="main" tabindex="-1">
+        <section id="count-screen" class="admission" aria-labelledby="count-title">
+          <div class="admission-copy">
+            <p class="section-kicker">Miso’s video club</p>
+            <h1 id="count-title" tabindex="-1">How many <em>picks?</em></h1>
+            <p>Bring the films and shows you’d defend in the group chat.</p>
+            <div id="sizes" class="ticket-sizes" role="group" aria-label="Choose your number of titles">
+              <button type="button" data-size="1" aria-label="Choose 1 title">1</button>
+              <button type="button" data-size="2" aria-label="Choose 2 titles">2</button>
+              <button type="button" data-size="3" aria-label="Choose 3 titles">3</button>
+              <button type="button" data-size="4" aria-label="Choose 4 titles">4</button>
+              <button type="button" data-size="5" aria-label="Choose 5 titles">5</button>
+            </div>
+            <p class="draft-note" id="draft-note" hidden></p>
           </div>
+          <picture class="counter-art">
+            <source media="(max-width: 640px)" srcset="/art/five-mobile.webp">
+            <img src="/art/five-hero.webp" alt="Miso waits at the video rental counter." width="1920" height="616">
+          </picture>
         </section>
-        <div id="workspace" tabindex="-1">
+        <div id="workspace" hidden>
           <section id="catalogue" aria-labelledby="stage-title">
-            <div class="step-label section-kicker" id="step-label"></div>
-            <h2 id="stage-title" tabindex="-1"></h2>
+            <button type="button" class="text-action" id="change-count">← Change count</button>
+            <h1 id="stage-title" tabindex="-1"></h1>
             <p class="stage-hint" id="stage-hint"></p>
-            <button type="button" class="text-action" id="cancel-edit" hidden>Cancel swap</button>
             <label class="search-box"><span class="magnifier" aria-hidden="true"></span>
               <span class="sr-only">Search films and shows</span>
               <input id="search" type="search" autocomplete="off" placeholder="Search films and shows">
@@ -57,45 +66,35 @@
               <h2 id="pass-title" tabindex="-1">Your screening <em>pass.</em></h2>
               <p id="pass-count"></p>
               <ol id="slots" class="slots"></ol>
-              <p id="pass-message" class="pass-message"></p>
-              <button class="primary" type="button" id="next"></button>
-              <button class="primary" type="button" id="get-roast" hidden>Roast my five</button>
+              <button class="primary" type="button" id="get-roast">Roast my taste</button>
             </aside>
           </div>
         </div>
         <article class="critic-sheet" id="critic-sheet" hidden aria-labelledby="award-title">
-          <header class="sheet-top"><span class="section-kicker">Miso’s verdict</span><span class="spectacles" aria-hidden="true"></span></header>
+          <header class="sheet-top"><span class="section-kicker" id="verdict-label">Miso’s verdict</span><span class="spectacles" aria-hidden="true"></span></header>
           <div class="sheet-feature">
             <div class="sheet-lead">
               <h1 id="award-title" tabindex="-1"></h1>
-              <h2 class="pair-titles" id="lead-titles"></h2>
               <p class="review-copy" id="lead-reading"></p>
+              <details id="verdict-picks"><summary id="picks-label"></summary><ul id="picked-titles"></ul></details>
             </div>
             <picture class="desk-portrait">
               <source media="(max-width: 640px)" srcset="/art/critic-desk-wide.webp">
               <img src="/art/critic-desk.webp" alt="Miso reviews the lineup with a red pencil in paw." width="640" height="640" loading="lazy">
             </picture>
           </div>
-          <div class="sheet-notes">
-            <section class="double-bill">
-              <p class="section-kicker">The double feature</p>
-              <h2 id="bill-titles" class="note-titles"></h2>
-              <p class="review-copy" id="bill-reading"></p>
-            </section>
-            <section class="comfort-note">
-              <p class="section-kicker">Your comfort rewatch</p>
-              <h2 id="comfort-title" class="note-titles"></h2>
-              <p class="review-copy" id="comfort-reading"></p>
-            </section>
-          </div>
-          <footer class="sheet-footer"><div class="critic-signature"><span class="signed-name">Miso</span><span class="role">Resident critic</span></div>
-            <button id="edit-lineup" type="button" class="room-link">Edit my five</button>
+          <footer class="sheet-footer">
+            <div class="critic-signature"><span class="signed-name">Miso</span><span class="role">Resident critic</span></div>
+            <div class="verdict-actions">
+              <button id="edit-lineup" type="button" class="room-link">Edit picks</button>
+              <button id="new-roast" type="button" class="primary">New roast</button>
+            </div>
           </footer>
         </article>
         <footer class="library-footer"><a href="/five/credits.html">Catalogue &amp; artwork credits</a></footer>
         <div class="mobile-controls" id="mobile-controls" hidden>
           <button type="button" id="open-pass" aria-haspopup="dialog"></button>
-          <button type="button" class="primary" id="mobile-next"></button>
+          <button type="button" class="primary" id="mobile-roast">Roast my taste</button>
         </div>
         <noscript><p>Turn on JavaScript to build your screening pass.</p></noscript>
       </main>

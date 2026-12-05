@@ -1,6 +1,6 @@
 # chat, is this peak?
 
-Pick four favourites and one comfort rewatch at `/five/`. Search by title, alternate title, year, or director. Narrow the shelf by category or format, then select **Roast my five** to hear from Miso. The pass is saved in this browser. The home page has four illustrated sample reviews.
+Start with **Roast my taste** on the home page. Choose one to five titles, search for your films or shows, then submit the lineup for a short verdict from Miso. On the result, **Edit picks** reopens the pass and **New roast** starts a fresh one. The picker keeps its existing `/five/` address. It saves selections in this browser and can read passes from the original five-title game.
 
 ## Local development
 
@@ -21,4 +21,4 @@ Each row in `src/library.json` records a title, year, format, category and a bro
 
 Wikimedia Commons posters and wordmarks are stored in `public/art/library/`. When adding one, record the author, source and license on the [artwork credits page](five/credits.html). Other titles use the club’s own illustrations or a genre sleeve from `public/art/sleeves/`. Fonts and their licenses are in `public/fonts/`.
 
-The original titles have handwritten review notes in `src/critic-notes.js`. For the wider catalogue, `src/library-notes.js` uses genre and available credits to write spoiler-free observations. `src/roast.js` pairs the favourites by theme and gives the comfort rewatch the last word.
+The original titles have handwritten review notes in `src/critic-notes.js`. For the wider catalogue, `src/library-notes.js` supplies genre-based observations. `src/roast.js` returns one headline and one punchline, using the selected title for a solo roast and shared themes, contrasts or a shared director for a group.

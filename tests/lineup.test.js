@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { byId, catalogue, categories, findTitles, normalise } from '../src/catalogue.js';
-import { canPlace, newLineup, restoreLineup } from '../src/lineup.js';
+import { newLineup, readyToRoast, restoreLineup, togglePick } from '../src/lineup.js';
 
 const ids = catalogue.slice(0, 5).map(film => film.id);
 
@@ -43,18 +43,36 @@ test('punctuation, English aliases and category filters work together', () => {
   assert.equal(findTitles('CLOY', 'Hollywood').length, 0);
 });
 
-test('a partial or outdated draft retains valid picks in their original slots', () => {
+test('legacy passes retain available picks, including the old rewatch', () => {
   assert.deepEqual(restoreLineup(null), newLineup());
-  assert.deepEqual(restoreLineup({slots: [ids[0], 'gone', ids[0], ids[3], ids[4]], stage: 'review'}), {
-    slots: [ids[0], null, null, ids[3], ids[4]], stage: 'favourites',
+  assert.deepEqual(restoreLineup({ slots: [ids[0], 'gone', ids[0], null, ids[4]], stage: 'review' }), {
+    size: 5, picks: [ids[0], ids[4]],
   });
-  assert.deepEqual(restoreLineup({slots: ids, stage: 'review'}), {slots: ids, stage: 'review'});
+  assert.deepEqual(restoreLineup({ slots: ids, stage: 'verdict' }), { size: 5, picks: ids });
 });
 
-test('a swap keeps the current pick valid and rejects duplicates across all five slots', () => {
-  assert.equal(canPlace(ids, ids[0], 0), true);
-  assert.equal(canPlace(ids, ids[0], 4), false);
-  assert.equal(canPlace(ids, catalogue[7].id, 3), true);
-  assert.equal(canPlace(ids, 'missing', 2), false);
-  assert.equal(canPlace(ids, ids[0], -1), false);
+test('a smaller target keeps existing picks until the player removes the extras', () => {
+  let state = restoreLineup({ size: 1, picks: [ids[2], ids[0], ids[0], 'gone'] });
+  assert.deepEqual(state.picks, [ids[2], ids[0]]);
+  assert.equal(readyToRoast(state), false);
+  assert.equal(togglePick(state, ids[1]), state);
+  state = togglePick(state, ids[2]);
+  assert.deepEqual(state.picks, [ids[0]]);
+  assert.equal(readyToRoast(state), true);
+  assert.equal(restoreLineup({ size: 99, picks: ids }).size, null);
+});
+
+test('every target accepts exactly that many distinct titles', () => {
+  assert.equal(togglePick(newLineup(), ids[0]).picks.length, 0);
+  for (let size = 1; size <= 5; size++) {
+    let state = { size, picks: [] };
+    assert.equal(togglePick(state, 'missing'), state);
+    for (let i = 0; i < size; i++) {
+      assert.equal(readyToRoast(state), false);
+      state = togglePick(state, ids[i]);
+    }
+    assert.ok(readyToRoast(state));
+    assert.equal(togglePick(state, catalogue[6].id), state);
+    assert.equal(readyToRoast(togglePick(state, ids[0])), false);
+  }
 });

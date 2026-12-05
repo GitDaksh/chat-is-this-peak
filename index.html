@@ -12,7 +12,7 @@
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#lineup">Skip to the picks</a>
+    <a class="skip-link" href="#top">Skip to the roast</a>
     <div class="page">
       <header class="masthead">
         <a class="brand" href="#top" aria-label="Chat, is this peak? Home">
@@ -21,7 +21,7 @@
         </a>
         <button class="help" id="open-help" type="button"><span class="help-symbol" aria-hidden="true">?</span> How to play</button>
       </header>
-      <main id="top">
+      <main id="top" tabindex="-1">
         <section class="hero" aria-labelledby="game-title">
           <picture class="hero-art">
             <source media="(max-width: 640px)" srcset="/art/critic-mobile.webp">
@@ -30,18 +30,18 @@
           <div class="hero-copy">
             <div class="hero-label"><span aria-hidden="true">✦</span> Meet the critic</div>
             <h1 id="game-title">chat, is this <em>peak?</em></h1>
-            <p>A film taste test from a cat who takes your watchlist very personally.</p>
+            <p>Pick one to five films or shows. Miso, a cat with a cinema seat and zero tact, will roast your taste.</p>
             <div class="hero-actions">
-              <a class="play" href="/five/"><span class="play-triangle" aria-hidden="true"></span> Pick your five</a>
+              <a class="play" href="/five/"><span class="play-triangle" aria-hidden="true"></span> Roast my taste</a>
               <a class="sample-link" href="#lineup">Try a sample roast</a>
             </div>
           </div>
         </section>
         <section id="lineup" class="screening" tabindex="-1" aria-labelledby="lineup-title">
           <div class="section-heading">
-            <div class="section-kicker"><span class="film-icon" aria-hidden="true"></span> The lineup</div>
-            <h2 id="lineup-title">What’s your <em>pick?</em></h2>
-            <p>Choose a favourite. Miso has thoughts.</p>
+            <div class="section-kicker"><span class="film-icon" aria-hidden="true"></span> Sample roasts</div>
+            <h2 id="lineup-title">Meet <em>Miso.</em></h2>
+            <p>Tap a title for a taste of the criticism.</p>
           </div>
           <div class="picks" id="picks" role="group" aria-label="Pick a favourite film or show"></div>
           <aside class="verdict" id="verdict" aria-labelledby="note-label">
@@ -63,10 +63,9 @@
       </form>
       <div class="section-kicker">Meet Miso</div>
       <h2 id="help-title">How to <em>play.</em></h2>
-      <p>Choose four favourites and one comfort rewatch, then tap “Roast my five” to read Miso’s verdict. You can swap a pick and read it again.</p>
-      <p>For a taste of Miso’s reviews, try one of the four sample roasts on this page.</p>
-      <button class="dialog-play" id="start-picking" type="button">Try a sample roast</button>
-      <a class="help-five" href="/five/">Pick your five</a>
+      <p>Choose how many titles to bring, pick your favourites, then tap “Roast my taste” for Miso’s verdict.</p>
+      <a class="dialog-play" href="/five/">Roast my taste</a>
+      <button class="help-five" id="start-picking" type="button">Try a sample roast</button>
     </dialog>
   </body>
 </html>

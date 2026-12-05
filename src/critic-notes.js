@@ -1,11 +1,13 @@
-// Each cue is a short, spoiler-light premise. The closer is used only for a comfort rewatch.
+// Short premises for double bills, solo punchlines and themes for the original shelf.
 export const criticNotes = {
   "interstellar-2014": {
+    headline: "Long-distance dad.",
     themes: ["time", "family"],
     cue: "a dad taking the long way home through a wormhole",
-    closer: "Some people put on rain sounds to relax. You apparently need the organ to shake the furniture.",
+    closer: "Most people miss their dad. You make it Hans Zimmer’s problem.",
   },
   "inception-2010": {
+    headline: "Dream job.",
     themes: ["time", "work"],
     cue: "a work meeting three dreams deep",
     closer: "Even asleep, you’ve managed to book yourself into a team meeting.",
@@ -16,6 +18,7 @@ export const criticNotes = {
     closer: "Just once I’d like to see you light a candle and leave Gotham to the professionals.",
   },
   "the-devil-wears-prada-2006": {
+    headline: "Off duty, allegedly.",
     themes: ["work", "ambition"],
     cue: "a blue jumper getting a full performance review",
     closer: "You call Miranda relaxing. I’m starting to understand why your email notifications are on.",
@@ -56,6 +59,7 @@ export const criticNotes = {
     closer: "You’ve spent enough nights at that hotel to qualify for staff accommodation.",
   },
   "whiplash-2014": {
+    headline: "Tempo tantrum.",
     themes: ["craft", "ambition"],
     cue: "a drum lesson that should come with an incident form",
     closer: "You put this on to unwind? Remind me never to lend you a metronome.",
@@ -151,9 +155,10 @@ export const criticNotes = {
     closer: "Three more hours with this team and you’re entitled to put the Avengers on your CV.",
   },
   "3-idiots-2009": {
+    headline: "All is… relative.",
     themes: ["ambition", "crew"],
     cue: "three engineering students stress-testing the attendance policy",
-    closer: "You know every word of “all is well” and still check the results page twice.",
+    closer: "You say “all is well” like someone who’s refreshed the results page eleven times.",
   },
   "yeh-jawaani-hai-deewani-2013": {
     themes: ["road", "romance"],
@@ -166,9 +171,10 @@ export const criticNotes = {
     closer: "Booking Spain would be expensive, yes. But at this point you owe the rental car mileage.",
   },
   "jab-we-met-2007": {
+    headline: "Missed connection.",
     themes: ["road", "romance"],
     cue: "a missed train doing unpaid couples counselling",
-    closer: "Your comfort watch is a missed connection. I assume getting a seat on the correct train feels too predictable.",
+    closer: "You saw someone miss a train and thought, finally, a dating strategy.",
   },
   "kabhi-khushi-kabhie-gham-2001": {
     themes: ["family", "power"],
@@ -301,9 +307,10 @@ export const criticNotes = {
     closer: "You keep waking Sid up. Very generous of you, considering the state of your own snooze button.",
   },
   "crash-landing-on-you-2019": {
+    headline: "Standards sky-high.",
     themes: ["romance", "road"],
     cue: "a paragliding trip that overshoots an international border",
-    closer: "At this point a dating profile that just says “lives nearby” must feel terribly unambitious.",
+    closer: "A parachute and an international border. No wonder “hey” feels a little flat.",
   },
   "queen-of-tears-2024": {
     themes: ["romance", "family"],
@@ -451,14 +458,16 @@ export const criticNotes = {
     closer: "Those parents have a tough enough time keeping their kids’ powers quiet without you hitting replay.",
   },
   "spirited-away-2001": {
+    headline: "Clocked in again.",
     themes: ["work", "family"],
     cue: "a bathhouse shift accepted under considerable pressure",
-    closer: "You clocked out and immediately put a ten-year-old back on shift.",
+    closer: "Your idea of escapism is a bathhouse shift. Do you relax by opening Excel?",
   },
   "your-name-2016": {
+    headline: "Calendar interference.",
     themes: ["time", "romance"],
     cue: "two strangers sharing a calendar in the least convenient way",
-    closer: "You could write a reminder on your phone. Apparently you prefer a comet and somebody else’s handwriting.",
+    closer: "Most people set a reminder. You need a comet and someone else’s handwriting.",
   },
   "attack-on-titan-2013": {
     themes: ["peril", "secrets"],
