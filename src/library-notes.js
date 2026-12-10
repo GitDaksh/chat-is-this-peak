@@ -1,103 +1,124 @@
 import { criticNotes } from './critic-notes.js';
 
-// The same pick or sorted lineup always gets the same line, including after a reload.
+// Keep the verdict stable when a player refreshes or exports the card.
 export function pickLine(key, lines) {
   let hash = 0;
   for (const character of key) hash = (Math.imul(hash, 31) + character.codePointAt(0)) >>> 0;
   return lines[hash % lines.length];
 }
 
+// Each opening and reply are written together. A genre only supports a joke
+// about the viewer; a scene-specific roast needs its own catalogue entry.
 const profiles = {
-  'time travel': [['time', 'peril'], 'Yesterday blocked you.', [
-    'Infinite timelines and somehow you’re the annoying bastard pausing to explain causality in every single one.',
-    'You’d invent time travel to win an argument in the shower. You’d go back twice and still fuck up the delivery.',
+  'time travel': [['time', 'peril'], [
+    ['Leave the pen where it is.', 'If I say I understood the first timeline will you let me finish my chips?'],
+    ['You’d go back to that party.', 'All of human history to choose from and you’d spend the trip getting one comeback right.'],
+    ['Hang on. You paused it.', 'The timeline was perfectly clear until we lost fifteen minutes to your explanation.'],
   ]],
-  'sci-fi': [['peril', 'time'], 'First contact went badly.', [
-    'Aliens scanned Earth for intelligent life. You started explaining the lore and they locked the fucking doors.',
-    'You think a black hole is the densest thing in space. Let me play you the voice note where you explain the ending.',
+  'sci-fi': [['peril', 'time'], [
+    ['It says fiction on the box.', 'The date was going fine until you pulled up a paper on artificial gravity.'],
+    ['We can hear you.', 'Every time the ship makes a noise you whisper “sound doesn’t travel in space.” Neither did the invitation to watch the sequel.'],
+    ['I’ll take your word for it.', 'Nobody at this table thinks the spaceship runs on petrol. Can we please order?'],
   ]],
-  fantasy: [['road', 'peril'], 'The prophecy said “someone else.”', [
-    'You memorised six dynasties and nine spells. The wizard at the end of the quest just asks you to wash a fucking dish.',
-    'If you pulled a sword from a stone, the stone would call it a manufacturing defect and demand a recount.',
+  fantasy: [['road', 'peril'], [
+    ['Sorry I said “the sword guy.”', 'You gave me his surname, his father’s name and a warning about the pronunciation. I liked him more before you spoke.'],
+    ['I’m never asking about the books again.', '“Long story short” was twenty minutes ago. We’re still on somebody’s grandfather.'],
+    ['Who’s picking you for the quest?', 'Last group holiday you brought one charger, no towel and your fucking opinions about the route.'],
   ]],
-  horror: [['peril', 'secrets'], 'The demon wants out.', [
-    'You yell “don’t go in there” like you didn’t get back with the same ex twice. The haunted basement has standards.',
-    'Something ancient lives in your walls. It heard your horror rankings through the plaster and listed the place on Zillow.',
+  horror: [['peril', 'secrets'], [
+    ['Oh, you’d leave the house?', 'Your ex texted “come over” and you went back a third time. You’d be barefoot in that basement.'],
+    ['You do this every time.', 'Saying “here it comes” before a scare still counts as flinching, you know.'],
+    ['“I didn’t jump.”', 'Fine. Pick your fucking popcorn off my jeans.'],
   ]],
-  mystery: [['secrets', 'craft'], 'Detective Hindsight.', [
-    'You suspected everyone and then announced you’d called it. A broken smoke alarm has a better conviction rate.',
-    'You paused twelve times to accuse the wrong butler. Halfway through, the actual murderer started rooting for the police.',
+  mystery: [['secrets', 'craft'], [
+    ['Which guess should we count?', 'You had a different suspect every ten minutes. I can win the lottery too if you let me buy every ticket.'],
+    ['Oh, you knew?', 'Funny how quietly you knew until the detective said it out loud.'],
+    ['I’ve sat next to you.', 'You ask who the killer is, then spend the scene where they explain it replying to a text.'],
   ]],
-  crime: [['secrets', 'power'], 'RICO charge for chatting shit.', [
-    'You think you could plan a heist. Your last group order was missing two fries and somehow the driver blocked you.',
-    'You’d fold under questioning the second a detective said “interesting.” The crime was using your mum’s Netflix.',
+  crime: [['secrets', 'power'], [
+    ['You’d give them everybody’s name.', 'The cashier asked if you’d scanned the bag and you started explaining your entire afternoon.'],
+    ['You want in on the heist?', 'You left your card in the cash machine last week. Stay in the fucking car.'],
+    ['Yeah, very discreet.', 'You have strong opinions on hiding evidence for someone who keeps their passwords in a note called Passwords.'],
   ]],
-  thriller: [['peril', 'secrets'], 'Suspense owes you child support.', [
-    'You spotted the twist after rewinding, Googling the cast and reading a thread. Fucking Columbo has arrived.',
-    'You insist you saw the ending coming. Your search history says “ending explained” with four separate typos.',
+  thriller: [['peril', 'secrets'], [
+    ['Look at the screen.', 'It only feels confusing because you spent the last murder checking whether your Deliveroo rider had moved.'],
+    ['You’ve definitely seen this.', 'You only ask people “who do you think did it?” when you’ve already looked up the answer.'],
+    ['Thanks for the heads-up.', 'Telling me there’s a really good twist is a spoiler, you absolute arse.'],
   ]],
-  sports: [['ambition', 'crew'], 'Mouth of a champion.', [
-    'The athlete gave blood, sweat and tears. You gave tactical advice through a mouthful of grated cheese.',
-    'You paused the training montage to collect a delivery. The elevator did most of your steps and still lost respect for you.',
+  sports: [['ambition', 'crew'], [
+    ['We were a player short on Sunday.', 'Strange how nobody who’s heard you talk about winning has ever seen you turn up.'],
+    ['Always picks a winner.', 'You say you love an underdog, but you waited for the score before posting “that’s my team.”'],
+    ['You saw yourself in the captain?', 'Your main contribution to five-a-side was “sorry boys, just seen this.”'],
   ]],
-  war: [['peril', 'power'], 'General Admission.', [
-    'You drew up a better battle plan on Reddit. Your flat lost the Wi-Fi for an hour and you surrendered to a neighbour.',
-    'You said “tactically unsound” from under a weighted blanket. The Geneva Conventions should cover your movie nights.',
+  war: [['peril', 'power'], [
+    ['I’m sure they’d have listened.', 'You’ve got a better plan for the whole campaign. At paintball you shot your own mate in the arse.'],
+    ['Nobody’s asked for a briefing.', 'We’re forty minutes in and the only person who’s been told to shut the fuck up twice is on the sofa.'],
+    ['“That’s the wrong tank.”', 'You waited all film to say that. I could feel you getting excited.'],
   ]],
-  romance: [['romance', 'home'], 'Romantically in the spam folder.', [
-    'You demand a love that transcends time. Best you’ve offered anyone lately is a fire emoji on a story of their fucking dog.',
-    'If yearning paid rent you’d own property. Unfortunately the landlord doesn’t accept screenshots of a typing bubble.',
+  romance: [['romance', 'home'], [
+    ['Don’t send this to them.', 'You’ve already liked their story from your main and watched it again from the dog’s account. That’s plenty of romance for tonight.'],
+    ['Ah. You’re waiting for a sign.', 'For future reference, “I’m seeing someone” was a pretty fucking clear one.'],
+    ['You’d love a grand gesture.', 'Preferably from someone else. Last person you fancied got a like on a photo of their lunch.'],
   ]],
-  music: [['craft', 'crew'], 'Backing vocals. Way back.', [
-    'You sang over the lead and called it a singalong. Nobody else was singing. That was a hostage situation.',
-    'The sound engineer spent months mixing the vocals. You undid the whole bastard thing from seat G12.',
+  music: [['craft', 'crew'], [
+    ['I paid to hear that bit.', 'Could you do the chorus in your head this time? That woman on screen spent years getting good at it.'],
+    ['Save it for the car.', 'You tried the high note. We all looked straight ahead. That was kindness.'],
+    ['Nobody’s stopping you.', 'Just curious why the acoustic version has to happen right now, in someone else’s kitchen.'],
   ]],
-  adventure: [['road', 'peril'], 'Indiana Jonesing for a lift.', [
-    'You crave danger and uncharted territory. The restaurant hid its menu behind a QR code and you phoned your mum.',
-    'The ticket promised the adventure of a lifetime. You’ve circled the same parking level four times and called off the expedition.',
+  adventure: [['road', 'peril'], [
+    ['God, you’d be awful to travel with.', 'You’ve got notes on the expedition but had a little sulk when we couldn’t get your usual seats.'],
+    ['You’d love to go off grid?', 'We’ve all seen what happens when the café won’t give you the Wi-Fi password.'],
+    ['You pack like you’re going with them.', 'Last time it was one night at your sister’s. You brought a neck pillow and asked about local food.'],
   ]],
-  action: [['peril', 'ambition'], 'Stunt double for a beanbag.', [
-    'You said you’d do your own stunts. Getting out of the beanbag took two takes and a hand from your mate.',
-    'You whispered “I could take him” about the villain. A duvet cover got the better of you this morning.',
+  action: [['peril', 'ambition'], [
+    ['You’d take the big guy?', 'I’ve seen you stand behind your girlfriend while she tells the waiter the order’s wrong.'],
+    ['Stand up and do one.', 'You said those stunts looked easy. No rush, I’ll move the coffee table.'],
+    ['Yeah, you’d do your own stunts.', 'Last time a wasp got in the car we had to stop at a petrol station and change drivers.'],
   ]],
-  history: [['power', 'time'], 'Period drama, modern nuisance.', [
-    'You spotted an inaccurate waistcoat and made it everyone’s problem. The guillotine briefly made sense to the whole room.',
-    'The museum gift shop sold you one book. Suddenly brunch needs three primary sources and a map of fucking Prussia.',
+  history: [['power', 'time'], [
+    ['Nobody asked about the buttons.', 'A woman just buried her husband and you leaned over to tell me the uniform’s off by four years.'],
+    ['Say that without Wikipedia open.', 'You went to the bathroom, came back knowing the year of the treaty and got very fucking smug about it.'],
+    ['It was one question.', 'I asked if it really happened. I didn’t agree to spend the interval with your finger in the mashed potatoes showing me a border.'],
   ]],
-  family: [['family', 'home'], 'Emotionally a DVD extra.', [
-    'You adopted the entire fictional family. They took one look at your dishes and agreed to pretend the house was empty.',
-    'You wept when the family came together. Your own family asked you to bring ice and somehow you let them down.',
+  family: [['family', 'home'], [
+    ['Ring them back then.', 'You’ve just cried about how short life is with your mum’s missed call sitting at the top of the screen.'],
+    ['You like families at a distance.', 'Swore you’d do anything for the people you love. Went suspiciously quiet when your sister needed help moving.'],
+    ['All choked up, are we?', 'Your dad asked if you wanted to get lunch and you sent him a thumbs-up three days later.'],
   ]],
-  comedy: [['crew', 'home'], 'Laugh track with a mouth.', [
-    'You repeated the punchline louder than the actor. The subtitles asked for a transfer to a different house.',
-    'You know every line by heart. Every person who knows you has independently learned to say “seen it” just in case.',
+  comedy: [['crew', 'home'], [
+    ['Let them say the line.', 'Some of us would like to hear it once from the person who’s actually funny.'],
+    ['We heard you the first time.', 'Repeating a joke louder after it bombs is a fascinating way to make sure nobody missed you bombing.'],
+    ['You had me watching your face.', 'Every time a joke landed you turned to check if I’d laughed. I started faking it so you’d leave me alone.'],
   ]],
-  drama: [['home', 'secrets'], 'Misery with a Letterboxd login.', [
-    'Everybody in this film needs therapy. You gave it five stars because for two hours somebody else was the fucking problem.',
-    'You called two hours of strangers divorcing “a hug.” I’m beginning to see why people offer you a handshake.',
+  drama: [['home', 'secrets'], [
+    ['You like other people’s business.', 'Call it a character study if you like. You also take your earbuds out when a couple starts fighting on the bus.'],
+    ['You said this would be fun.', 'I’ve spent my Friday watching a marriage come apart. You knew exactly what you were doing when you invited me.'],
+    ['“I needed a good cry.”', 'Your mate asked how you were yesterday and you said “haha all good.” You’ve made the evening a lot longer for both of you.'],
   ]],
-  cinema: [['craft', 'home'], 'Film club restraining order.', [
-    'I asked for a recommendation. Forty minutes later the chips are cold and the waiter knows you went to film school.',
-    'Your taste has a director’s cut. Everyone who sat through the theatrical version has opted out of the fucking commentary.',
+  cinema: [['craft', 'home'], [
+    ['Take it off pause.', 'I promise the shot will still be clever if you let the rest of us watch it.'],
+    ['We can tell you picked this.', 'You keep looking round to see who’s impressed. The film’s over there, mate.'],
+    ['Have it your way.', 'The last person who said “it was alright” to you had to defend themselves for the entire walk home.'],
   ]],
 };
 
-const directorLines = {
-  'Christopher Nolan': 'You turned the subtitles on, opened the ending explained thread, then walked out calling other people casuals. IMAX bellend.',
-  'Karan Johar': 'Your ideal first date has a wind machine, six costume changes and Karan on backup vocals. You brought a 2-for-1 voucher.',
-  'Sanjay Leela Bhansali': 'You want Bhansali lighting for your situationship. Even eleven thousand oil lamps couldn’t find the chemistry.',
-  'Rohit Shetty': 'You’ve seen so many cars flip that parallel parking feels beneath you. The scrape down your left door begs to differ.',
-  'Farah Khan': 'You want Farah to choreograph your grand entrance. The last room you walked into kept singing Happy Birthday to somebody else.',
-  'Satoshi Kon': 'Kon cut between dream and reality. You watched a forty-minute breakdown and now act like he rang you personally to check.',
-  'Hayao Miyazaki': 'Miyazaki drew one beautiful breakfast and you made it your entire aesthetic. Your smoke alarm knows what you really cook.',
-  'Wes Anderson': 'Your entire personality is two lamps at equal distances from a disappointing man.',
-  'David Fincher': 'Fincher needed ninety takes. Your mates needed one screening with you to know they’d never fucking do that again.',
-  'Michael Bay': 'The dialogue was inaudible and fourteen cars exploded. You described this as a return to nuanced storytelling.',
-  'Alfred Hitchcock': 'Hitchcock could build suspense with a staircase. You can empty a room with the words “fun fact about this shot.”',
+const directors = {
+  'Christopher Nolan': ['Got it on the first watch, did you?', 'Then whose phone was playing a bloke on YouTube explaining the last ten minutes in the Uber home?'],
+  'Karan Johar': ['Who’s paying for the wedding?', 'You want the helicopter entrance. Your contribution to the budget so far is a Pinterest board.'],
+  'Sanjay Leela Bhansali': ['You’d forgive anything in that light.', 'He could leave you at the altar and you’d still ask the photographer if she got the wide shot.'],
+  'Rohit Shetty': ['It was a perfectly good car.', 'Nothing in the film got half as much emotion out of you as the first Scorpio leaving the ground.'],
+  'Farah Khan': ['You’ve assigned us parts, haven’t you?', 'I said I’d come to your wedding. I did not sign up for six Sundays in a dance studio.'],
+  'Satoshi Kon': ['Go on, explain the cut.', 'Without the video essay open. In your own words this time.'],
+  'Hayao Miyazaki': ['The eggs looked lovely.', 'Yours are still welded to my fucking pan. You can come back and get that any time.'],
+  'Wes Anderson': ['Can we eat now?', 'You moved my glass three times to make lunch look like a Wes Anderson still. My chips look symmetrical and taste cold.'],
+  'David Fincher': ['One more take, Dave.', 'You filmed yourself opening a parcel seven times. We’ve seen what happens when you get final cut.'],
+  'Michael Bay': ['Couldn’t hear the dialogue?', 'You still gave it five stars. Lovely to finally agree on how much attention you pay to the talking bits.'],
+  'Alfred Hitchcock': ['Here comes the cameo lecture.', 'Yes, that’s Hitchcock walking by. He’s out of shot now. Would love to go with him.'],
 };
 
 export function notesFor(film) {
   if (criticNotes[film.id]) return criticNotes[film.id];
-  const [themes, headline, lines] = profiles[film.genre];
-  return { themes, headline, closer: directorLines[film.director] || pickLine(film.id, lines) };
+  const [themes, options] = profiles[film.genre];
+  const [headline, closer] = directors[film.director] || pickLine(film.id, options);
+  return { themes, headline, closer };
 }
